@@ -1,14 +1,14 @@
 {
-  "name": "PolyGlass Light",
+  "name": "Blaze Light",
   "colors": {
     "light": true,
-    "page": "#D0D7F3",
-    "page_elevated": "#D9E0F7",
-    "card": "#E3EAFB",
-    "component": "#EBF2FF",
-    "border": "#A3A3A34D",
-    "text": "#000000",
-    "text_secondary": "#4E5661",
-    "accent": "#2B4BFF"
+    "page": "#FFF5EF",
+    "page_elevated": "#FFE9DC",
+    "card": "#FFFFFF",
+    "component": "#FFF0E7",
+    "border": "#E9BDAA80",
+    "text": "#241A17",
+    "text_secondary": "#75615A",
+    "accent": "#E94B2C"
   }
 }
