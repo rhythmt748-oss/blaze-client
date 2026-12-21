@@ -2,10 +2,10 @@
 
 <img src=".github/media/RepoBanner.png" alt="Repository Banner" />
 
-# OneClient  |  OneLauncher
-The monorepo containing the code for OneLauncher, OneClient, and their core backend.
+# Blaze Client
+The source code for Blaze Client, a community rebrand of the open-source Minecraft launcher.
 
-OneClient is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+Blaze Client is a Minecraft launcher built on the OneClient open-source codebase.
 
 </div>
 
