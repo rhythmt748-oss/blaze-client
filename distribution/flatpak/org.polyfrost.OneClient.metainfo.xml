@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.polyfrost.OneClient</id>
-  <name>OneClient</name>
-  <summary>Next-generation open source Minecraft launcher</summary>
-  <developer id="org.polyfrost">
-    <name>Polyfrost Inc.</name>
+  <id>org.blazeclient.BlazeClient</id>
+  <name>Blaze Client</name>
+  <summary>Open-source Minecraft launcher</summary>
+  <developer id="org.blazeclient">
+    <name>Blaze Client Contributors</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <description>
-    <p>OneClient is a next-generation open source Minecraft launcher by Polyfrost.</p>
+    <p>Blaze Client is an open-source Minecraft launcher.</p>
   </description>
-  <launchable type="desktop-id">org.polyfrost.OneClient.desktop</launchable>
-  <url type="homepage">https://polyfrost.org/projects/oneclient</url>
-  <url type="bugtracker">https://github.com/Polyfrost/OneLauncher/issues</url>
-  <url type="vcs-browser">https://github.com/Polyfrost/OneLauncher</url>
+  <launchable type="desktop-id">org.blazeclient.BlazeClient.desktop</launchable>
+  <url type="homepage">https://github.com/rhythmt748-oss/blaze-client</url>
+  <url type="bugtracker">https://github.com/rhythmt748-oss/blaze-client/issues</url>
+  <url type="vcs-browser">https://github.com/rhythmt748-oss/blaze-client</url>
   <content_rating type="oars-1.1"/>
   <provides>
     <binary>oneclient_app</binary>
