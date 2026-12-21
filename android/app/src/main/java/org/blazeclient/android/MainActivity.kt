@@ -21,19 +21,19 @@ class MainActivity : Activity() {
     private lateinit var selectedVersion: TextView
     private var selectedId: String? = null
 
-    private val background = Color.rgb(20, 17, 18)
+    private val screenBackground = Color.rgb(20, 17, 18)
     private val accent = Color.rgb(255, 105, 45)
     private val panel = Color.rgb(39, 32, 33)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = background
-        window.navigationBarColor = background
+        window.statusBarColor = screenBackground
+        window.navigationBarColor = screenBackground
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 28, 24, 20)
-            setBackgroundColor(background)
+            setBackgroundColor(screenBackground)
         }
         val scroll = ScrollView(this)
         val content = LinearLayout(this).apply {
