@@ -1,14 +1,14 @@
 {
-  "name": "PolyGlass Dark",
+  "name": "Blaze Dark",
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#151C22",
-    "card": "#1A2229",
-    "component": "#1A2229",
+    "page": "#141416",
+    "page_elevated": "#1B1B1F",
+    "card": "#222226",
+    "component": "#29292F",
     "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "text": "#F4F0ED",
+    "text_secondary": "#A39A95",
+    "accent": "#FF572E"
   }
 }
