@@ -21,7 +21,7 @@ if [ "$OS_KEY" = "linux" ] && [ "$ARCH" = "aarch64" ]; then
   cp "$deb_file" "$OUT_DIR/$unique"
   gh release upload "$TAG" "$OUT_DIR/$unique" --clobber
   mkdir -p fragments
-  printf '{}\\n' > fragments/linux-aarch64.json
+  printf '{}\n' > fragments/linux-aarch64.json
   exit 0
 fi
 
@@ -40,7 +40,7 @@ fi
 # The updater bundle isn't always arch-tagged by cargo-packager, so the two
 # macOS legs would collide on the release. Rename the updater artifact + its .sig
 # to an arch-unique name before upload, and point the manifest at that name.
-unique="OneClient_${VERSION}_${OS_KEY}_${ARCH}.${ext}"
+unique="BlazeClient_${VERSION}_${OS_KEY}_${ARCH}.${ext}"
 cp "$updater_file" "$OUT_DIR/$unique"
 cp "$updater_file.sig" "$OUT_DIR/$unique.sig"
 
@@ -50,7 +50,7 @@ cp "$updater_file.sig" "$OUT_DIR/$unique.sig"
 deb_unique=""
 deb_matches=("$OUT_DIR"/*.deb)
 if [ -e "${deb_matches[0]:-}" ]; then
-  deb_unique="OneClient_${VERSION}_${OS_KEY}_${ARCH}.deb"
+  deb_unique="BlazeClient_${VERSION}_${OS_KEY}_${ARCH}.deb"
   cp "${deb_matches[0]}" "$OUT_DIR/$deb_unique"
 fi
 
@@ -59,7 +59,7 @@ fi
 rpm_unique=""
 rpm_matches=("$OUT_DIR"/*.rpm)
 if [ -e "${rpm_matches[0]:-}" ]; then
-  rpm_unique="OneClient_${VERSION}_${OS_KEY}_${ARCH}.rpm"
+  rpm_unique="BlazeClient_${VERSION}_${OS_KEY}_${ARCH}.rpm"
   cp "${rpm_matches[0]}" "$OUT_DIR/$rpm_unique"
 fi
 
