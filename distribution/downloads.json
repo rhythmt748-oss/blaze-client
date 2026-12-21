@@ -12,8 +12,16 @@
           "name": "Direct download",
           "type": "direct",
           "editions": [
-            { "id": "gui", "name": "App (installer)", "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_windows_x86_64.exe" },
-            { "id": "cli", "name": "CLI", "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-windows-x86_64.exe" }
+            {
+              "id": "gui",
+              "name": "App (installer)",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_windows_x86_64.exe"
+            },
+            {
+              "id": "cli",
+              "name": "CLI",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-windows-x86_64.exe"
+            }
           ]
         }
       ]
@@ -30,8 +38,16 @@
           "name": "Direct download",
           "type": "direct",
           "editions": [
-            { "id": "gui", "name": "App (installer)", "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_windows_aarch64.exe" },
-            { "id": "cli", "name": "CLI", "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-windows-aarch64.exe" }
+            {
+              "id": "gui",
+              "name": "App (installer)",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_windows_aarch64.exe"
+            },
+            {
+              "id": "cli",
+              "name": "CLI",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-windows-aarch64.exe"
+            }
           ]
         }
       ]
@@ -48,8 +64,16 @@
           "name": "Direct download",
           "type": "direct",
           "editions": [
-            { "id": "gui", "name": "App (.dmg)", "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_aarch64.dmg" },
-            { "id": "cli", "name": "CLI", "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-darwin-aarch64" }
+            {
+              "id": "gui",
+              "name": "App (.dmg)",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_aarch64.dmg"
+            },
+            {
+              "id": "cli",
+              "name": "CLI",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-darwin-aarch64"
+            }
           ]
         }
       ]
@@ -66,8 +90,16 @@
           "name": "Direct download",
           "type": "direct",
           "editions": [
-            { "id": "gui", "name": "App (.dmg)", "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_x64.dmg" },
-            { "id": "cli", "name": "CLI", "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-darwin-x86_64" }
+            {
+              "id": "gui",
+              "name": "App (.dmg)",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_x64.dmg"
+            },
+            {
+              "id": "cli",
+              "name": "CLI",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-darwin-x86_64"
+            }
           ]
         }
       ]
@@ -87,9 +119,12 @@
             {
               "id": "gui",
               "name": "App (AppImage)",
-              "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_linux_x86_64.AppImage",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_linux_x86_64.AppImage",
               "instructions": [
-                { "description": "Make it executable and run it", "command": "chmod +x OneClient_{version}_linux_x86_64.AppImage && ./OneClient_{version}_linux_x86_64.AppImage" }
+                {
+                  "description": "Make it executable and run it",
+                  "command": "chmod +x BlazeClient_{version}_linux_x86_64.AppImage && ./BlazeClient_{version}_linux_x86_64.AppImage"
+                }
               ]
             },
             {
@@ -97,7 +132,10 @@
               "name": "CLI",
               "raw_url": "https://github.com/{repo}/releases/download/{tag}/oneclient-cli-linux-x86_64",
               "instructions": [
-                { "description": "Make it executable", "command": "chmod +x oneclient-cli-linux-x86_64" }
+                {
+                  "description": "Make it executable",
+                  "command": "chmod +x oneclient-cli-linux-x86_64"
+                }
               ]
             }
           ]
@@ -110,9 +148,12 @@
             {
               "id": "gui",
               "name": "App",
-              "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_linux_x86_64.deb",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_linux_x86_64.deb",
               "instructions": [
-                { "description": "Install the downloaded package", "command": "sudo apt install ./OneClient_{version}_linux_x86_64.deb" }
+                {
+                  "description": "Install the downloaded package",
+                  "command": "sudo apt install ./BlazeClient_{version}_linux_x86_64.deb"
+                }
               ]
             }
           ]
@@ -125,9 +166,12 @@
             {
               "id": "gui",
               "name": "App",
-              "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_linux_x86_64.rpm",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_linux_x86_64.rpm",
               "instructions": [
-                { "description": "Install the downloaded package", "command": "sudo dnf install ./OneClient_{version}_linux_x86_64.rpm" }
+                {
+                  "description": "Install the downloaded package",
+                  "command": "sudo dnf install ./BlazeClient_{version}_linux_x86_64.rpm"
+                }
               ]
             }
           ]
@@ -140,9 +184,12 @@
             {
               "id": "gui",
               "name": "App",
-              "raw_url": "https://github.com/{repo}/releases/download/{tag}/OneClient_{version}_linux_x86_64.flatpak",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_linux_x86_64.flatpak",
               "instructions": [
-                { "description": "Install the downloaded bundle", "command": "flatpak install --user ./OneClient_{version}_linux_x86_64.flatpak" }
+                {
+                  "description": "Install the downloaded bundle",
+                  "command": "flatpak install --user ./BlazeClient_{version}_linux_x86_64.flatpak"
+                }
               ]
             }
           ]
@@ -157,8 +204,14 @@
               "name": "App",
               "url": "https://copr.fedorainfracloud.org/coprs/polyfrost/OneClient/",
               "instructions": [
-                { "description": "Enable the repository", "command": "sudo dnf copr enable polyfrost/OneClient" },
-                { "description": "Install OneClient", "command": "sudo dnf install oneclient-bin" }
+                {
+                  "description": "Enable the repository",
+                  "command": "sudo dnf copr enable polyfrost/OneClient"
+                },
+                {
+                  "description": "Install OneClient",
+                  "command": "sudo dnf install oneclient-bin"
+                }
               ]
             }
           ]
@@ -173,7 +226,10 @@
               "name": "App",
               "url": "https://aur.archlinux.org/packages/oneclient-bin",
               "instructions": [
-                { "description": "Install with an AUR helper", "command": "yay -S oneclient-bin" }
+                {
+                  "description": "Install with an AUR helper",
+                  "command": "yay -S oneclient-bin"
+                }
               ]
             }
           ]
@@ -188,7 +244,37 @@
               "name": "App",
               "url": "https://aur.archlinux.org/packages/oneclient",
               "instructions": [
-                { "description": "Build and install with an AUR helper", "command": "yay -S oneclient" }
+                {
+                  "description": "Build and install with an AUR helper",
+                  "command": "yay -S oneclient"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux / ARM64 (Chromebooks)",
+      "os": "Linux",
+      "arch": "arm",
+      "bitness": "64",
+      "methods": [
+        {
+          "id": "deb",
+          "name": "Debian package (.deb)",
+          "type": "package",
+          "editions": [
+            {
+              "id": "gui",
+              "name": "Blaze Client",
+              "raw_url": "https://github.com/{repo}/releases/download/{tag}/BlazeClient_{version}_linux_aarch64.deb",
+              "instructions": [
+                {
+                  "description": "Install the downloaded package",
+                  "command": "sudo apt install ./BlazeClient_{version}_linux_aarch64.deb"
+                }
               ]
             }
           ]
