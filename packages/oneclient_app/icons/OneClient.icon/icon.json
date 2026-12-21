@@ -8,8 +8,8 @@
           "fill": "automatic",
           "glass": true,
           "hidden": false,
-          "image-name": "blaze-client-mark.svg",
-          "name": "blaze-client-mark",
+          "image-name": "oneclient-mark.svg",
+          "name": "oneclient-mark",
           "position": {
             "scale": 3.6,
             "translation-in-points": [
