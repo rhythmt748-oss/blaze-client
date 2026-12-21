@@ -106,3 +106,21 @@ and uses the new entry as the GitHub release body, which is what the launcher's 
 ## Code signing
 
 This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+
+
+## ARM64 Chromebooks
+
+Blaze Client provides an ARM64 Debian package for Chromebooks that support the
+ChromeOS Linux development environment (Crostini). Enable **Settings → Advanced
+→ Developers → Linux development environment**, then download the
+`BlazeClient_<version>_linux_aarch64.deb` asset from the GitHub Releases page.
+
+Install it from the Linux terminal:
+
+```bash
+sudo apt install ./BlazeClient_<version>_linux_aarch64.deb
+```
+
+This package is for ARM64/aarch64 Linux only. It will not work on Intel or AMD
+(x86_64) Chromebooks. The ARM64 build is a manual-download package; automatic
+in-app updates are not currently provided for this architecture.
