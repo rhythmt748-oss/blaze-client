@@ -1,3 +1,12 @@
+## 2.16.1 (2026-12-21)
+
+### Fixes
+
+- The back button now names the page it goes to after you go back by [simply-sunny](https://github.com/simply-sunny)
+- Rebrand the launcher as Blaze Client and add an ARM64 Chromebook Debian package.
+- A mod you installed yourself now stays on until the newer version from a bundle has finished downloading
+- Mod updates for your last played instance now download when OneClient opens, and slow downloads ask whether to wait or play
+
 ## 2.16.0 (2026-12-17)
 
 ### Features
