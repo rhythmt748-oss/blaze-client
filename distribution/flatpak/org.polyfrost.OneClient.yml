@@ -33,6 +33,7 @@ modules:
         path: ../..
       - type: file
         path: org.polyfrost.OneClient.metainfo.xml
+        dest-filename: org.blazeclient.BlazeClient.metainfo.xml
     build-commands:
       - cargo build --release --bin oneclient_app
       - install -Dm755 target/release/oneclient_app -t /app/bin
