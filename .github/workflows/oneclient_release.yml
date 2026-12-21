@@ -148,6 +148,12 @@ jobs:
             os_key: linux
             arch: x86_64
             formats: deb,appimage
+          # Native ARM64 runner produces a Debian package for ARM Chromebooks.
+          - platform: ubuntu-24.04-arm
+            target: ''
+            os_key: linux
+            arch: aarch64
+            formats: deb
           - platform: windows-latest
             target: ''
             os_key: windows
@@ -180,7 +186,7 @@ jobs:
           restore-cache: true
 
       - name: (Linux) Install system dependencies
-        if: matrix.platform == 'ubuntu-22.04'
+        if: matrix.os_key == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -255,7 +261,7 @@ jobs:
       # now rejects AppRun that is not 0755. cargo-packager skips files already present,
       # so pre-seed it with the right mode.
       - name: (Linux) Pre-seed AppRun with executable mode
-        if: matrix.os_key == 'linux'
+        if: matrix.os_key == 'linux' && matrix.arch == 'x86_64'
         shell: bash
         run: |
           set -euo pipefail
