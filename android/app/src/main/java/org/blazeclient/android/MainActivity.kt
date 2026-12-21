@@ -4,35 +4,169 @@ import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
+import android.view.View
+import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import org.json.JSONObject
+import java.net.URL
+import java.net.HttpURLConnection
+import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+    private val worker = Executors.newSingleThreadExecutor()
+    private lateinit var status: TextView
+    private lateinit var versionsList: LinearLayout
+    private lateinit var selectedVersion: TextView
+    private var selectedId: String? = null
+
+    private val background = Color.rgb(20, 17, 18)
+    private val accent = Color.rgb(255, 105, 45)
+    private val panel = Color.rgb(39, 32, 33)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.rgb(20, 17, 18)
-        window.navigationBarColor = Color.rgb(20, 17, 18)
+        window.statusBarColor = background
+        window.navigationBarColor = background
+
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(32, 32, 32, 32)
-            setBackgroundColor(Color.rgb(20, 17, 18))
+            setPadding(24, 28, 24, 20)
+            setBackgroundColor(background)
+        }
+        val scroll = ScrollView(this)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
         }
         val title = TextView(this).apply {
             text = "🔥 BLAZE CLIENT"
-            textSize = 30f
-            setTextColor(Color.rgb(255, 105, 45))
+            textSize = 28f
+            setTextColor(accent)
             gravity = Gravity.CENTER
         }
         val subtitle = TextView(this).apply {
-            text = "Android preview\n\nThe mobile launcher foundation is installed. Minecraft Java launching is not implemented in this preview yet."
-            textSize = 16f
-            setTextColor(Color.LTGRAY)
+            text = "MINECRAFT: JAVA EDITION"
+            textSize = 13f
             gravity = Gravity.CENTER
-            setPadding(0, 24, 0, 0)
+            setTextColor(Color.LTGRAY)
+            setPadding(0, 8, 0, 24)
         }
-        root.addView(title)
-        root.addView(subtitle)
+        status = TextView(this).apply {
+            text = "Loading Minecraft version catalog…"
+            textSize = 14f
+            setTextColor(Color.LTGRAY)
+            setPadding(4, 12, 4, 16)
+        }
+        selectedVersion = TextView(this).apply {
+            text = "Selected version: none"
+            textSize = 16f
+            setTextColor(Color.WHITE)
+            setPadding(4, 8, 4, 16)
+        }
+        val refresh = Button(this).apply {
+            text = "REFRESH VERSIONS"
+            setTextColor(Color.WHITE)
+            setBackgroundColor(accent)
+            setOnClickListener { loadVersions() }
+        }
+        val section = TextView(this).apply {
+            text = "AVAILABLE RELEASES"
+            textSize = 13f
+            setTextColor(accent)
+            setPadding(4, 20, 4, 8)
+        }
+        versionsList = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        val note = TextView(this).apply {
+            text = "Development preview: this build can retrieve and select official release versions. Microsoft sign-in, downloading game files, Java runtime setup, and launching are still being developed."
+            textSize = 13f
+            setTextColor(Color.LTGRAY)
+            setPadding(4, 24, 4, 12)
+        }
+
+        content.addView(title)
+        content.addView(subtitle)
+        content.addView(status)
+        content.addView(selectedVersion)
+        content.addView(refresh)
+        content.addView(section)
+        content.addView(versionsList)
+        content.addView(note)
+        scroll.addView(content)
+        root.addView(scroll)
         setContentView(root)
+        loadVersions()
+    }
+
+    private fun loadVersions() {
+        status.text = "Connecting to the official Minecraft version catalog…"
+        versionsList.removeAllViews()
+        worker.execute {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = (URL("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json").openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 15000
+                    requestMethod = "GET"
+                }
+                val body = connection.inputStream.bufferedReader().use { it.readText() }
+                val manifest = JSONObject(body)
+                val latest = manifest.getJSONObject("latest").getString("release")
+                val versions = manifest.getJSONArray("versions")
+                val releases = mutableListOf<Pair<String, String>>()
+                for (i in 0 until versions.length()) {
+                    val item = versions.getJSONObject(i)
+                    if (item.optString("type") == "release") {
+                        releases.add(item.getString("id") to item.getString("url"))
+                        if (releases.size >= 30) break
+                    }
+                }
+                runOnUiThread {
+                    status.text = "Connected • Latest release: $latest"
+                    releases.forEach { (id, metadataUrl) ->
+                        val button = Button(this).apply {
+                            text = if (id == latest) "★  $id  (LATEST)" else id
+                            isAllCaps = false
+                            textSize = 15f
+                            setTextColor(Color.WHITE)
+                            setBackgroundColor(if (id == selectedId) accent else panel)
+                            setOnClickListener {
+                                selectedId = id
+                                selectedVersion.text = "Selected version: $id"
+                                status.text = "Selected $id. Game installation is the next development step."
+                                loadVersionsButtonColors()
+                            }
+                        }
+                        versionsList.addView(button, LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 6 })
+                    }
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    status.text = "Could not load versions. Check your internet connection and tap Refresh."
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }
+    }
+
+    private fun loadVersionsButtonColors() {
+        for (i in 0 until versionsList.childCount) {
+            val view = versionsList.getChildAt(i)
+            if (view is Button) {
+                val id = view.text.toString().substringAfter("★  ").substringBefore("  (LATEST)")
+                view.setBackgroundColor(if (id == selectedId) accent else panel)
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        worker.shutdownNow()
+        super.onDestroy()
     }
 }
