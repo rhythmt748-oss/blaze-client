@@ -1,14 +1,33 @@
 <svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse"><stop stop-color="#21100F"/><stop offset="1" stop-color="#08090D"/></linearGradient>
-    <linearGradient id="fire" x1="73" y1="35" x2="184" y2="215" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD34E"/><stop offset=".42" stop-color="#FF7625"/><stop offset="1" stop-color="#E92D25"/></linearGradient>
-    <linearGradient id="edge" x1="30" y1="25" x2="226" y2="231" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB52E"/><stop offset="1" stop-color="#F02D2B"/></linearGradient>
+    <linearGradient id="background" x1="18" y1="12" x2="238" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24100F"/><stop offset=".55" stop-color="#120B0D"/><stop offset="1" stop-color="#08090D"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="64" y1="28" x2="190" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE45C"/><stop offset=".34" stop-color="#FF8A24"/><stop offset=".7" stop-color="#FF4826"/><stop offset="1" stop-color="#D91F2B"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="75" y1="77" x2="194" y2="203" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF06A"/><stop offset=".4" stop-color="#FF8A24"/><stop offset="1" stop-color="#F02D2B"/>
+    </linearGradient>
+    <linearGradient id="border" x1="25" y1="20" x2="231" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB52E"/><stop offset="1" stop-color="#F02D2B"/>
+    </linearGradient>
+    <pattern id="pixels" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0H32V32H0Z" fill="#FF5428" fill-opacity=".035"/>
+      <path d="M0 0H16V16H0Z" fill="#FF9A35" fill-opacity=".035"/>
+    </pattern>
+    <filter id="glow" x="20" y="18" width="216" height="220" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
   </defs>
-  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
-  <rect x="9.5" y="9.5" width="237" height="237" rx="52.5" stroke="url(#edge)" stroke-width="3"/>
-  <path d="M133 27C137 61 111 72 118 101C124 124 145 128 145 153C145 175 128 192 105 196C72 202 50 178 55 149C58 128 74 113 84 99C84 124 96 132 102 136C89 97 113 68 133 27Z" fill="url(#fire)"/>
-  <path d="M155 79C178 104 207 119 205 157C203 192 175 218 139 221C162 205 170 188 167 169C164 148 145 137 145 115C145 101 150 89 155 79Z" fill="#F04427"/>
-  <path d="M128 96L177 113L153 135L185 150L161 171L190 190L143 211L91 211L112 171L91 150L120 130L103 116L128 96Z" fill="#171013" stroke="#FF9A32" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M125 125L153 134L135 150L159 161L140 177L157 188L119 197L132 171L115 153L137 138L125 125Z" fill="url(#fire)"/>
-  <path d="M47 218H209" stroke="#F04A2B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#background)"/>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#pixels)"/>
+  <path d="M128 25C135 56 111 75 112 100C113 121 131 131 133 151C135 173 120 193 96 204C60 188 46 159 59 128C67 109 84 95 91 76C91 104 102 113 108 119C101 82 117 53 128 25Z" fill="#FF4A22" opacity=".55" filter="url(#glow)"/>
+  <path d="M129 27C137 61 113 77 116 103C119 125 141 133 142 157C143 178 128 195 105 205C75 195 57 174 58 148C59 126 76 109 88 91C84 119 98 132 107 137C96 99 116 65 129 27Z" fill="url(#flame)"/>
+  <path d="M157 78C179 103 207 122 203 158C200 190 177 215 143 224C163 205 170 188 165 169C160 149 144 137 145 116C145 101 151 88 157 78Z" fill="#EF3028"/>
+  <path d="M91 126L174 126L201 153L174 178L198 199L176 218H58L86 179L66 154L91 126Z" fill="#09090D" fill-opacity=".9" stroke="#FF6A2B" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M105 143H169L180 153L153 177L173 195L164 202H91L111 178L91 156L105 143Z" fill="url(#letter)"/>
+  <path d="M112 157H158L142 171H121L132 181H157L145 192H111L124 177L108 164L112 157Z" fill="#1A0D0E"/>
+  <path d="M24 218H232" stroke="url(#border)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="52.5" stroke="url(#border)" stroke-width="3"/>
 </svg>
