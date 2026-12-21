@@ -1,9 +1,11 @@
-<svg width="210" height="48" viewBox="0 0 210 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="blaze" x1="4" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#FF8A24"/><stop offset="1" stop-color="#F04427"/></linearGradient></defs>
-  <g transform="translate(2 2)">
-    <path d="M23 0C25 9 18 12 25 18C29 22 36 20 39 29C43 40 34 44 23 44C10 44 2 36 4 25C5 17 12 13 15 7C16 13 18 15 20 16C18 9 22 5 23 0Z" fill="url(#blaze)"/>
-    <path d="M23 25C25 30 20 32 21 37C22 40 26 40 28 37C32 32 27 28 23 25Z" fill="#FFF3E8"/>
+<svg width="260" height="64" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fire" x1="8" y1="4" x2="48" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD34E"/><stop offset=".48" stop-color="#FF7625"/><stop offset="1" stop-color="#E92D25"/></linearGradient>
+  </defs>
+  <g transform="translate(2 3)">
+    <path d="M27 2C31 15 21 19 24 29C27 37 36 39 35 47C34 55 27 59 18 57C7 55 2 46 6 37C8 32 13 28 16 23C16 31 20 33 22 34C19 23 24 13 27 2Z" fill="url(#fire)"/>
+    <path d="M35 24C44 32 46 42 39 51C36 56 30 59 23 60C30 54 31 49 28 44C25 38 30 31 35 24Z" fill="#F04427"/>
   </g>
-  <text x="54" y="32" fill="currentColor" font-family="Inter,Segoe UI,sans-serif" font-size="25" font-weight="800" letter-spacing="-0.8">BLAZE</text>
-  <text x="137" y="32" fill="currentColor" fill-opacity=".72" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="600" letter-spacing="-0.5">CLIENT</text>
+  <text x="58" y="31" fill="#F8F4F1" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="1.2">BLAZE</text>
+  <text x="59" y="49" fill="#FF6A2A" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="4.2">CLIENT</text>
 </svg>
