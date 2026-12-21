@@ -2,58 +2,31 @@
 
 <img src=".github/media/RepoBanner.png" alt="Repository Banner" />
 
-# OneClient  |  OneLauncher
-The monorepo containing the code for OneLauncher, OneClient, and their core backend.
+# Blaze Client
+The source code for Blaze Client, an open-source Minecraft launcher fork.
 
-OneClient is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+Blaze Client is a community-maintained Minecraft launcher.
 
 </div>
 
-## Installing
+## Downloads
 
-You can install the latest release of OneClient from our website: [https://polyfrost.org/projects/oneclient](https://polyfrost.org/projects/oneclient)
-as well as our [GitHub releases](https://github.com/Polyfrost/OneLauncher/releases/latest).
+Blaze Client installers are published on the [GitHub Releases page](https://github.com/rhythmt748-oss/blaze-client/releases). No installer is available until a release build completes and is published.
 
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|--------------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/polyfrost/OneClient/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/oneclient-bin)|
-|                  |                               | Flatpak|
+### ARM64 Chromebooks
 
-> 🔄 = Has support for autoupdating built-in
+For ARM64 Chromebooks with the ChromeOS Linux development environment (Crostini):
 
-<details>
+1. Enable **Settings → Advanced → Developers → Linux development environment**.
+2. Open the [Blaze Client Releases page](https://github.com/rhythmt748-oss/blaze-client/releases).
+3. Download the asset named `BlazeClient_<version>_linux_aarch64.deb` once it appears in a published release.
+4. In the Linux terminal, go to the download folder and install it:
 
-<summary><h3>Flatpak Installation</h3></summary>
-
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
-```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./OneClient_2.11.0_linux_x86_64.flatpak 
-```
-</details>
-<details>
-
-<summary><h3>COPR Installation</h3></summary>
-
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
-sudo dnf copr enable polyfrost/OneClient
-```
-2. You can then install the package:
-```
-sudo dnf install oneclient-bin
+```bash
+sudo apt install ./BlazeClient_<version>_linux_aarch64.deb
 ```
 
-</details>
+This package is for ARM64/aarch64 Linux only; it will not install on Intel/AMD x86_64 Chromebooks. ARM64 currently uses manual downloads and does not support in-app automatic updates.
 
 ## Contributing
 
@@ -106,3 +79,21 @@ and uses the new entry as the GitHub release body, which is what the launcher's 
 ## Code signing
 
 This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+
+
+## ARM64 Chromebooks
+
+Blaze Client provides an ARM64 Debian package for Chromebooks that support the
+ChromeOS Linux development environment (Crostini). Enable **Settings → Advanced
+→ Developers → Linux development environment**, then download the
+`BlazeClient_<version>_linux_aarch64.deb` asset from the GitHub Releases page.
+
+Install it from the Linux terminal:
+
+```bash
+sudo apt install ./BlazeClient_<version>_linux_aarch64.deb
+```
+
+This package is for ARM64/aarch64 Linux only. It will not work on Intel or AMD
+(x86_64) Chromebooks. The ARM64 build is a manual-download package; automatic
+in-app updates are not currently provided for this architecture.
