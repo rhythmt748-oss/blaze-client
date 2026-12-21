@@ -1,12 +1,12 @@
 [Desktop Entry]
-Name=OneClient
-Comment=Next-generation open source Minecraft launcher
+Name=Blaze Client
+Comment=Open-source Minecraft launcher
 Exec={{exec}}
 Icon={{icon}}
 Type=Application
 Terminal=false
 StartupNotify=true
 Categories=Game;ActionGame;AdventureGame;Simulation;
-Keywords=mc;minecraft;game
+Keywords=mc;minecraft;game;blaze
 StartupWMClass={{exec}}
 Version=1.4
