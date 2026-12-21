@@ -1,6 +1,14 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="blaze" x1="8" y1="4" x2="72" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#FF8A24"/><stop offset="1" stop-color="#E83D28"/></linearGradient></defs>
-  <rect x="2" y="2" width="76" height="76" rx="19" fill="#17191F"/>
-  <path d="M42 9C45 22 34 27 43 36C49 42 60 39 65 52C71 68 57 74 40 74C20 74 8 61 11 44C13 31 25 24 29 14C31 25 34 28 37 30C34 19 40 12 42 9Z" fill="url(#blaze)"/>
-  <path d="M40 44C44 52 36 56 38 64C40 69 47 69 50 64C55 55 46 49 40 44Z" fill="#FFF3E8"/>
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse"><stop stop-color="#21100F"/><stop offset="1" stop-color="#08090D"/></linearGradient>
+    <linearGradient id="fire" x1="73" y1="35" x2="184" y2="215" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD34E"/><stop offset=".42" stop-color="#FF7625"/><stop offset="1" stop-color="#E92D25"/></linearGradient>
+    <linearGradient id="edge" x1="30" y1="25" x2="226" y2="231" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB52E"/><stop offset="1" stop-color="#F02D2B"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="52.5" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M133 27C137 61 111 72 118 101C124 124 145 128 145 153C145 175 128 192 105 196C72 202 50 178 55 149C58 128 74 113 84 99C84 124 96 132 102 136C89 97 113 68 133 27Z" fill="url(#fire)"/>
+  <path d="M155 79C178 104 207 119 205 157C203 192 175 218 139 221C162 205 170 188 167 169C164 148 145 137 145 115C145 101 150 89 155 79Z" fill="#F04427"/>
+  <path d="M128 96L177 113L153 135L185 150L161 171L190 190L143 211L91 211L112 171L91 150L120 130L103 116L128 96Z" fill="#171013" stroke="#FF9A32" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M125 125L153 134L135 150L159 161L140 177L157 188L119 197L132 171L115 153L137 138L125 125Z" fill="url(#fire)"/>
+  <path d="M47 218H209" stroke="#F04A2B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
 </svg>
