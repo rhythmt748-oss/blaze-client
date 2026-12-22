@@ -24,9 +24,9 @@ impl Component for OnboardingAccount {
         let account_query = use_current_account();
         let msa = use_microsoft_login();
         let add_offline = use_add_offline_account();
-        let username = use_state(String::new);
-        let show_offline = use_state(|| false);
-        let closing_offline = use_state(|| false);
+        let mut username = use_state(String::new);
+        let mut show_offline = use_state(|| false);
+        let mut closing_offline = use_state(|| false);
 
         use_side_effect(move || {
             if !*closing_offline.read() {
