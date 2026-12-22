@@ -173,7 +173,7 @@ fn sign_in_card(
                 .secondary()
                 .large()
                 .on_press(on_offline)
-                .child(Icon::new(IconType::User01).size(16.))
+                .child(Icon::new(IconType::Users01).size(16.))
                 .text("Play Offline"),
         )
         .maybe_child(error.map(|message| {
