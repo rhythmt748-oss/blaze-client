@@ -1,0 +1,97 @@
+name: Blaze Client ARM64 AppImage
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - rebrand/blaze-client
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "packages/**"
+      - ".cargo/**"
+      - ".github/workflows/arm64-appimage.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blaze-arm64-appimage
+  cancel-in-progress: false
+
+jobs:
+  build-arm64-appimage:
+    name: Build native ARM64 AppImage
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config clang python3 xdg-utils \
+            libfontconfig-dev libfreetype-dev \
+            libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev \
+            libfuse2
+
+      - name: Set up Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: true
+          restore-cache: true
+          cache-namespace: arm64-appimage-release
+
+      - name: Install cargo-packager
+        uses: ./.github/actions/install-cargo-tool
+        with:
+          tool: cargo-packager
+          version: 0.11.8
+
+      - name: Prepare ARM64 AppImage runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache_dir="$HOME/.cache/.cargo-packager/AppImage"
+          mkdir -p "$cache_dir"
+          curl -fsSL \
+            https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-aarch64 \
+            -o "$cache_dir/AppRun-aarch64"
+          chmod 755 "$cache_dir/AppRun-aarch64"
+
+      - name: Build Blaze Client
+        run: cargo build --release --bin oneclient_app
+
+      - name: Package ARM64 AppImage
+        env:
+          # This is an unsigned CI artifact, so do not require release-signing secrets.
+          CI: "false"
+        run: cargo packager --release --formats appimage --verbose
+
+      - name: Verify AppImage architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(target/release/*.AppImage)
+          if [ "${#files[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one ARM64 AppImage, found ${#files[@]}"
+            ls -la target/release || true
+            exit 1
+          fi
+          chmod +x "${files[0]}"
+          file "${files[0]}"
+          file "${files[0]}" | grep -Eqi 'ARM aarch64|ARM64|aarch64' || {
+            echo "::error::The generated AppImage does not appear to be ARM64."
+            exit 1
+          }
+
+      - name: Upload ARM64 AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlazeClient-linux-aarch64-AppImage
+          path: target/release/*.AppImage
+          if-no-files-found: error
+          retention-days: 30
