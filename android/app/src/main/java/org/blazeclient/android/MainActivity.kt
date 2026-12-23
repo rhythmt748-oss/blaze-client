@@ -1,11 +1,13 @@
 package org.blazeclient.android
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.graphics.Color
+import android.text.InputType
 import android.view.Gravity
-import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -19,7 +21,9 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var versionsList: LinearLayout
     private lateinit var selectedVersion: TextView
+    private lateinit var accountStatus: TextView
     private var selectedId: String? = null
+    private val preferences by lazy { getSharedPreferences("blaze_client", MODE_PRIVATE) }
 
     private val screenBackground = Color.rgb(20, 17, 18)
     private val accent = Color.rgb(255, 105, 45)
@@ -52,11 +56,23 @@ class MainActivity : Activity() {
             setTextColor(Color.LTGRAY)
             setPadding(0, 8, 0, 24)
         }
+        val accountHeading = sectionHeading("PLAYER PROFILE")
+        accountStatus = TextView(this).apply {
+            textSize = 15f
+            setTextColor(Color.WHITE)
+            setPadding(4, 8, 4, 12)
+        }
+        val addProfile = Button(this).apply {
+            text = "ADD OFFLINE PROFILE"
+            setTextColor(Color.WHITE)
+            setBackgroundColor(accent)
+            setOnClickListener { showAddOfflineProfileDialog() }
+        }
         status = TextView(this).apply {
             text = "Loading Minecraft version catalog…"
             textSize = 14f
             setTextColor(Color.LTGRAY)
-            setPadding(4, 12, 4, 16)
+            setPadding(4, 16, 4, 16)
         }
         selectedVersion = TextView(this).apply {
             text = "Selected version: none"
@@ -70,17 +86,12 @@ class MainActivity : Activity() {
             setBackgroundColor(accent)
             setOnClickListener { loadVersions() }
         }
-        val section = TextView(this).apply {
-            text = "AVAILABLE RELEASES"
-            textSize = 13f
-            setTextColor(accent)
-            setPadding(4, 20, 4, 8)
-        }
+        val section = sectionHeading("AVAILABLE RELEASES")
         versionsList = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
         }
         val note = TextView(this).apply {
-            text = "Development preview: this build can retrieve and select official release versions. Microsoft sign-in, downloading game files, Java runtime setup, and launching are still being developed."
+            text = "Development preview: offline profiles are stored on this device. Microsoft sign-in, downloading Minecraft files, installing an ARM64 Java runtime, and launching the game are not implemented yet."
             textSize = 13f
             setTextColor(Color.LTGRAY)
             setPadding(4, 24, 4, 12)
@@ -88,6 +99,9 @@ class MainActivity : Activity() {
 
         content.addView(title)
         content.addView(subtitle)
+        content.addView(accountHeading)
+        content.addView(accountStatus)
+        content.addView(addProfile)
         content.addView(status)
         content.addView(selectedVersion)
         content.addView(refresh)
@@ -97,7 +111,53 @@ class MainActivity : Activity() {
         scroll.addView(content)
         root.addView(scroll)
         setContentView(root)
+        refreshAccountStatus()
         loadVersions()
+    }
+
+    private fun sectionHeading(label: String) = TextView(this).apply {
+        text = label
+        textSize = 13f
+        setTextColor(accent)
+        setPadding(4, 20, 4, 8)
+    }
+
+    private fun refreshAccountStatus() {
+        val username = preferences.getString("offline_username", null)
+        accountStatus.text = if (username.isNullOrBlank()) {
+            "No player profile selected"
+        } else {
+            "Offline profile: $username"
+        }
+    }
+
+    private fun showAddOfflineProfileDialog() {
+        val input = EditText(this).apply {
+            hint = "Enter a username"
+            inputType = InputType.TYPE_CLASS_TEXT
+            setSingleLine(true)
+            setText(preferences.getString("offline_username", ""))
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Add offline profile")
+            .setMessage("Choose a local player name (3–16 letters, numbers, or underscores).")
+            .setView(input)
+            .setNegativeButton("CANCEL", null)
+            .setPositiveButton("SAVE") { _, _ ->
+                val username = input.text.toString().trim()
+                if (username.matches(Regex("[A-Za-z0-9_]{3,16}"))) {
+                    preferences.edit().putString("offline_username", username).apply()
+                    refreshAccountStatus()
+                    status.text = "Saved offline profile. This profile is local and does not sign in to Microsoft."
+                } else {
+                    AlertDialog.Builder(this)
+                        .setTitle("Invalid username")
+                        .setMessage("Use 3–16 characters: letters, numbers, or underscores.")
+                        .setPositiveButton("OK", null)
+                        .show()
+                }
+            }
+            .show()
     }
 
     private fun loadVersions() {
@@ -125,7 +185,7 @@ class MainActivity : Activity() {
                 }
                 runOnUiThread {
                     status.text = "Connected • Latest release: $latest"
-                    releases.forEach { (id, metadataUrl) ->
+                    releases.forEach { (id, _) ->
                         val button = Button(this).apply {
                             text = if (id == latest) "★  $id  (LATEST)" else id
                             isAllCaps = false
@@ -159,7 +219,7 @@ class MainActivity : Activity() {
         for (i in 0 until versionsList.childCount) {
             val view = versionsList.getChildAt(i)
             if (view is Button) {
-                val id = view.text.toString().substringAfter("★  ").substringBefore("  (LATEST)")
+                val id = view.text.toString().removePrefix("★  ").removeSuffix("  (LATEST)")
                 view.setBackgroundColor(if (id == selectedId) accent else panel)
             }
         }
