@@ -1,0 +1,12 @@
+[package]
+name = "blaze_android"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "blaze_android"
+crate-type = ["cdylib"]
+
+[dependencies]
+jni = "0.21"
