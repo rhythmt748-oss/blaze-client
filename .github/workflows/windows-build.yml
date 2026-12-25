@@ -1,0 +1,83 @@
+name: Blaze Client Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - windows/blaze-client-installer
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blaze-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: true
+          restore-cache: true
+
+      - name: Build Blaze Client
+        shell: pwsh
+        run: cargo build --release --bin oneclient_app
+
+      - name: Stage Microsoft Visual C++ runtime
+        shell: pwsh
+        run: python distribution/windows/bundle-crt.py --arch x64
+
+      - name: Install cargo-packager
+        uses: ./.github/actions/install-cargo-tool
+        with:
+          tool: cargo-packager
+          version: 0.11.8
+
+      - name: Create Windows installer
+        shell: pwsh
+        env:
+          CI: 'true'
+        run: cargo packager --release --formats nsis --verbose
+
+      - name: Smoke-test installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Get-ChildItem 'target/release/*-setup.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'NSIS installer was not produced' }
+          $dest = 'C:\blaze-client-smoke'
+          Remove-Item -Recurse -Force $dest -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $installer.FullName -ArgumentList '/S', "/D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer exited with code $($p.ExitCode)" }
+          if (-not (Test-Path "$dest\oneclient_app.exe")) { throw 'Launcher executable missing after installation' }
+          $dlls = @(Get-ChildItem 'target/crt/*.dll')
+          if ($dlls.Count -eq 0) { throw 'No app-local Visual C++ runtime DLLs were staged' }
+          foreach ($dll in $dlls) {
+            if (-not (Test-Path (Join-Path $dest $dll.Name))) {
+              throw "Runtime DLL $($dll.Name) missing from installed folder"
+            }
+          }
+          Write-Host "Installer smoke test passed; $($dlls.Count) runtime DLLs installed."
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: BlazeClient-Windows-x64-Installer
+          path: target/release/*-setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload portable executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: BlazeClient-Windows-x64-Portable
+          path: target/release/oneclient_app.exe
+          if-no-files-found: error
+          retention-days: 14
